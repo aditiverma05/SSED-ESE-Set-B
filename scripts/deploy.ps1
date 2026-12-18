@@ -37,7 +37,7 @@ Invoke-Cluster apply -f k8s/04-database.yaml -f k8s/05-backend.yaml -f k8s/06-fr
 foreach($name in 'mysql','backend','frontend'){
  Invoke-Cluster -n food-ordering rollout status "deployment/$name" --timeout=180s
 }
-Invoke-Cluster -n food-ordering get pods,svc,pvc -o wide | Tee-Object evidence/q1-kubernetes.txt
+Invoke-Cluster -n food-ordering get 'pods,svc,pvc' -o wide | Tee-Object evidence/q1-kubernetes.txt
 foreach($cm in 'prom-config','grafana-config','food-dashboard'){
  $files=switch($cm){
   'prom-config' {'prometheus/prometheus.yml'}
@@ -49,4 +49,4 @@ foreach($cm in 'prom-config','grafana-config','food-dashboard'){
  Confirm-Step
 }
 Invoke-Cluster apply -f monitoring/01-kube-state-metrics.yaml -f monitoring/02-prometheus.yaml -f monitoring/03-grafana.yaml
-Invoke-Cluster -n monitoring get pods,svc -o wide | Tee-Object evidence/q2-kubernetes.txt
+Invoke-Cluster -n monitoring get 'pods,svc' -o wide | Tee-Object evidence/q2-kubernetes.txt
