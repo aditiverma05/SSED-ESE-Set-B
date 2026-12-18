@@ -38,7 +38,7 @@ if((await run("location.pathname"))==='/login'){
 }
 await visit(g+'/alerting/grafana/food-p95/view',6500)
 await shot('q2-alert-'+(process.argv[2]||'rule'))
-if(process.argv[2]!=='alertonly'){
+if(!['alertonly','firing'].includes(process.argv[2])){
   await visit(g+'/d/food-ordering/food-ordering-application-performance?from=now-10m&to=now&kiosk',7500)
   await shot('q2-dashboard')
   await visit(p+'/targets')

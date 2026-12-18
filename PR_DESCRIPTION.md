@@ -9,3 +9,5 @@ Open [Campus Eats](http://127.0.0.1:8081/) on the deployment host after running 
 The monitoring namespace contains Prometheus, kube-state-metrics and Grafana. The dashboard tracks request rate, p95 latency, 5xx rate and backend readiness. High p95 latency evaluates every minute with a two-minute hold and a minimum request rate.
 
 See README.md for reproduction commands, monitoring/ for the dashboard and alert configuration, and evidence/ for the test results.
+
+Both Docker Hub repositories are public. Compose and Kind returned three menu items and accepted the demo order. All six pods were Ready, the MySQL PVC was Bound and both scrape targets were UP. Controlled delayed requests raised p95 to 1.74 seconds. The alert progressed from Pending to Firing after two minutes at its original threshold.

@@ -4,6 +4,14 @@ Aditi Verma · 202401100400014
 
 Angular → Nginx → Spring Boot 3 / Java 17 → MySQL 8.0. The starter serves a fixed menu and acknowledges demo orders in memory. The database has a PVC and Actuator checks the connection. A successful order alone does not prove database persistence.
 
+## Verified run on 18 December 2026
+
+[Docker Hub](evidence/q1-public-tags.txt) returned all three pushed digests publicly. [Compose](evidence/q1-compose.txt) and [Kind](evidence/q1-kind.txt) returned three menu items, Demo order received and UP. The [three application pods](evidence/q1-kubernetes.txt) were Ready and the MySQL PVC was Bound.
+
+[Both targets](evidence/q2-targets.png) were UP. During the controlled test, the API measured [0.810 requests/s](evidence/q2-query-1.txt), [1.741 s p95](evidence/q2-query-2.txt), [0.00787 server errors/s](evidence/q2-query-3.txt) and [readiness 1](evidence/q2-query-4.txt). Three malformed orders deliberately returned 500. All 80 delayed requests returned 200. Screenshot samples differ slightly because the five-minute window moves. [Grafana reached Pending](evidence/q2-alert-test.png) and [Firing](evidence/q2-alert-firing.png) two minutes later at the original threshold.
+
+[Application](evidence/q1-app.png) · [Dashboard](evidence/q2-dashboard.png) · [Request rate](evidence/q2-query-1.png) · [Latency](evidence/q2-query-2.png) · [Server errors](evidence/q2-query-3.png)
+
 ## Run on the existing Windows lab host
 
 Use PowerShell 7.4+, Python 3, Docker Desktop in Linux mode, kubectl, Kind and the existing ssed-ese cluster. Start in the project directory.
